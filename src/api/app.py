@@ -4,8 +4,8 @@ Exposes sensor data via Flask REST endpoints.
 """
 from flask import Flask, jsonify, request, abort
 from datetime import datetime, timezone
-from api.kafka_utils import get_latest_readings, publish_reading
-from api.lake_utils import get_statistics, get_sensor_types, get_anomalies
+from src.api.kafka_utils import get_latest_readings, publish_reading
+from src.api.lake_utils import get_statistics, get_sensor_types, get_anomalies
 
 app = Flask(__name__)
 

@@ -32,7 +32,10 @@ docker exec kafka1 /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:2909
  4. Run producer
 python src/producer.py --count 200 --rate 50
 
- 5. Copy Spark pipeline to container & run
+ 5. Install PySpark in container & copy spark pipeline
+docker exec -u root kafka1 python3 -m venv /tmp/venv
+docker exec -u root kafka1 /tmp/venv/bin/pip install pyspark==3.5.3 -i https://pypi.tuna.tsinghua.edu.cn/simple --trusted-host pypi.tuna.tsinghua.edu.cn
+docker exec -u root kafka1 /tmp/venv/bin/pip install flask kafka-python-ng -i https://pypi.tuna.tsinghua.edu.cn/simple --trusted-host pypi.tuna.tsinghua.edu.cn
 docker cp src/spark_pipeline.py kafka1:/tmp/spark_pipeline.py
 docker exec kafka1 /tmp/venv/bin/python /tmp/spark_pipeline.py
 
