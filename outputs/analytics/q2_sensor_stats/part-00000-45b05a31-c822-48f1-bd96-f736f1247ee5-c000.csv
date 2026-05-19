@@ -1,0 +1,4 @@
+sensor_type,total,avg_value,min_value,max_value,stddev_value,anomaly_pct
+humidity,81,63.95,30.35,99.17,20.34,12.35
+pressure,83,999.26,905.68,1039.52,34.73,48.19
+temperature,86,31.3,15.06,78.64,13.49,26.74
